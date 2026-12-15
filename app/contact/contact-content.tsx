@@ -1,17 +1,19 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { InnerHero } from '@/components/inner-hero'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 
 const EMAIL = 'contact@wim-drc.com'
 
-type FormData = { name: string; email: string; subject: string; message: string }
+type FormData = { name: string; email: string; subject: string; message: string; 'bot-field'?: string }
 
 const subjects: Record<string, string> = {
   info: "Demande d'information",
   membership: "Demande d'adhésion",
   partnership: 'Proposition de partenariat',
+  don: 'Don ou soutien financier',
   press: 'Presse et médias',
   other: 'Autre',
 }
@@ -19,15 +21,44 @@ const subjects: Record<string, string> = {
 const field =
   'w-full px-4 py-3 border border-gray-300 bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none'
 
-export default function ContactContent() {
-  const { register, handleSubmit } = useForm<FormData>({ defaultValues: { subject: 'info' } })
+const encode = (data: Record<string, string>) =>
+  Object.entries(data)
+    .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v ?? '')}`)
+    .join('&')
 
-  // No server receives this form: it opens the visitor's email app with the message
-  // prefilled, so nothing is lost or falsely reported as "sent".
-  const onSubmit = (data: FormData) => {
-    const subject = `[Site WIM DRC] ${subjects[data.subject] ?? data.subject}`
-    const body = `${data.message}\n\n${data.name}\n${data.email}`
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+export default function ContactContent() {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+  const { register, handleSubmit, reset, setValue } = useForm<FormData>({
+    defaultValues: { subject: 'info' },
+  })
+
+  // Allow links such as /contact?sujet=don to preselect the subject.
+  useEffect(() => {
+    const sujet = new URLSearchParams(window.location.search).get('sujet')
+    if (sujet && subjects[sujet]) setValue('subject', sujet)
+  }, [setValue])
+
+  const onSubmit = async (data: FormData) => {
+    setStatus('sending')
+    try {
+      const res = await fetch('/__forms.html', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encode({
+          'form-name': 'contact',
+          'bot-field': data['bot-field'] ?? '',
+          name: data.name,
+          email: data.email,
+          subject: subjects[data.subject] ?? data.subject,
+          message: data.message,
+        }),
+      })
+      if (!res.ok) throw new Error(String(res.status))
+      setStatus('success')
+      reset({ subject: 'info' })
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -72,10 +103,12 @@ export default function ContactContent() {
 
         <div>
           <h2 className="font-serif text-3xl text-primary font-semibold">Envoyer un message</h2>
-          <p className="mt-2 text-sm text-gray-600">
-            Le bouton ouvre votre application de messagerie avec votre message prêt à envoyer.
-          </p>
           <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5">
+            <p className="hidden">
+              <label>
+                Ne pas remplir : <input {...register('bot-field')} tabIndex={-1} autoComplete="off" />
+              </label>
+            </p>
             <div className="grid sm:grid-cols-2 gap-5">
               <label className="block text-sm font-medium text-gray-700">
                 Nom complet
@@ -110,10 +143,26 @@ export default function ContactContent() {
             </label>
             <button
               type="submit"
-              className="bg-primary text-white font-semibold px-8 py-3.5 hover:bg-primary-800 transition-colors"
+              disabled={status === 'sending'}
+              className="bg-primary text-white font-semibold px-8 py-3.5 hover:bg-primary-800 transition-colors disabled:opacity-60"
             >
-              Écrire par courriel
+              {status === 'sending' ? 'Envoi en cours…' : 'Envoyer le message'}
             </button>
+            {status === 'success' && (
+              <p role="status" className="border-l-4 border-green-600 bg-green-50 text-green-800 px-4 py-3">
+                Merci, votre message a bien été envoyé. Nous vous répondrons dès que possible.
+              </p>
+            )}
+            {status === 'error' && (
+              <p role="alert" className="border-l-4 border-red-600 bg-red-50 text-red-800 px-4 py-3">
+                L&apos;envoi a échoué. Votre message n&apos;a pas été transmis : écrivez-nous
+                directement à{' '}
+                <a href={`mailto:${EMAIL}`} className="underline font-semibold">
+                  {EMAIL}
+                </a>
+                .
+              </p>
+            )}
           </form>
         </div>
       </div>

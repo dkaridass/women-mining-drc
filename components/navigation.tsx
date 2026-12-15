@@ -45,7 +45,7 @@ export function Navigation() {
             </Link>
           ))}
           <Link
-            href="/contact"
+            href="/don"
             className="whitespace-nowrap bg-primary text-white text-[15px] font-semibold px-5 py-2.5 hover:bg-primary-800 transition-colors"
           >
             Faire un don
@@ -78,7 +78,7 @@ export function Navigation() {
             ))}
           </ul>
           <Link
-            href="/contact"
+            href="/don"
             onClick={() => setIsOpen(false)}
             className="mt-4 block text-center bg-primary text-white font-semibold py-3"
           >

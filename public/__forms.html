@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head><meta charset="utf-8"><title>forms</title><meta name="robots" content="noindex"></head>
+  <body>
+    <!-- Static copy of the contact form so Netlify Forms can detect it at deploy time.
+         The real form lives in app/contact/contact-content.tsx and posts to this form name. -->
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact">
+      <input name="bot-field">
+      <input name="name">
+      <input name="email">
+      <input name="subject">
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>
