@@ -1,155 +1,122 @@
 'use client'
 
 import { InnerHero } from '@/components/inner-hero'
-import { MapEmbed } from '@/components/map-embed'
-import { motion } from 'framer-motion'
-import { Mail, MapPin, Phone, Send } from 'lucide-react'
+import { Mail, MapPin, Phone } from 'lucide-react'
 import { useForm } from 'react-hook-form'
-import { useState } from 'react'
+
+const EMAIL = 'contact@wim-drc.com'
+
+type FormData = { name: string; email: string; subject: string; message: string }
+
+const subjects: Record<string, string> = {
+  info: "Demande d'information",
+  membership: "Demande d'adhésion",
+  partnership: 'Proposition de partenariat',
+  press: 'Presse et médias',
+  other: 'Autre',
+}
+
+const field =
+  'w-full px-4 py-3 border border-gray-300 bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none'
 
 export default function ContactContent() {
-    const [isSubmitting, setIsSubmitting] = useState(false)
-    const [submitSuccess, setSubmitSuccess] = useState(false)
-    const { register, handleSubmit, reset } = useForm()
+  const { register, handleSubmit } = useForm<FormData>({ defaultValues: { subject: 'info' } })
 
-    const onSubmit = async (data: any) => {
-        setIsSubmitting(true)
-        console.log(data)
-        await new Promise(resolve => setTimeout(resolve, 1500))
-        setIsSubmitting(false)
-        setSubmitSuccess(true)
-        reset()
-    }
+  // No server receives this form: it opens the visitor's email app with the message
+  // prefilled, so nothing is lost or falsely reported as "sent".
+  const onSubmit = (data: FormData) => {
+    const subject = `[Site WIM DRC] ${subjects[data.subject] ?? data.subject}`
+    const body = `${data.message}\n\n${data.name}\n${data.email}`
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  }
 
-    return (
-        <main className="bg-white dark:bg-gray-900">
-            <InnerHero
-                title="Contactez-nous"
-                subtitle="Une question ? Un projet de partenariat ? Notre équipe est à votre écoute."
-                backgroundImage="/attached_assets/hero-bg-2.jpg"
-                breadcrumbs={[{ label: 'Contact', href: '/contact' }]}
-            />
+  return (
+    <div className="bg-white">
+      <InnerHero
+        title="Contact"
+        subtitle="Une question, une demande d'adhésion ou un projet de partenariat ? Écrivez-nous."
+        breadcrumbs={[{ label: 'Contact', href: '/contact' }]}
+      />
 
-            <section className="py-24">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid lg:grid-cols-2 gap-14">
+        <div>
+          <h2 className="font-serif text-3xl text-primary font-semibold">Nos coordonnées</h2>
+          <ul className="mt-8 space-y-6 text-gray-700">
+            <li className="flex gap-4">
+              <MapPin className="w-5 h-5 mt-1 text-accent-600 shrink-0" />
+              <div>
+                <p className="font-semibold text-primary">Siège</p>
+                Avenue Biayi, coin de l&apos;église
+                <br />
+                Lubumbashi, Haut-Katanga, RDC
+              </div>
+            </li>
+            <li className="flex gap-4">
+              <Phone className="w-5 h-5 mt-1 text-accent-600 shrink-0" />
+              <div>
+                <p className="font-semibold text-primary">Téléphone</p>
+                +243 991 900 624
+              </div>
+            </li>
+            <li className="flex gap-4">
+              <Mail className="w-5 h-5 mt-1 text-accent-600 shrink-0" />
+              <div>
+                <p className="font-semibold text-primary">Courriel</p>
+                <a href={`mailto:${EMAIL}`} className="hover:underline">
+                  {EMAIL}
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
 
-                        {/* Contact Info */}
-                        <motion.div
-                            initial={{ opacity: 0, x: -30 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            className="space-y-12"
-                        >
-                            <div>
-                                <h2 className="text-3xl font-display font-bold text-primary dark:text-white mb-6">Nos Coordonnées</h2>
-                                <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-lg">
-                                    N'hésitez pas à nous contacter pour toute demande d'information, d'adhésion ou de partenariat.
-                                </p>
-                            </div>
-
-                            <div className="space-y-8">
-                                <div className="flex items-start space-x-6">
-                                    <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center text-accent flex-shrink-0">
-                                        <MapPin className="w-6 h-6" />
-                                    </div>
-                                    <div>
-                                        <h3 className="text-xl font-bold text-primary dark:text-white mb-1">Siège Social</h3>
-                                        <p className="text-gray-600 dark:text-gray-400">avenue Biayi, coin de l'église<br />Lubumbashi, Haut-Katanga, RDC</p>
-                                    </div>
-                                </div>
-
-                                <div className="flex items-start space-x-6">
-                                    <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center text-accent flex-shrink-0">
-                                        <Phone className="w-6 h-6" />
-                                    </div>
-                                    <div>
-                                        <h3 className="text-xl font-bold text-primary dark:text-white mb-1">Téléphone</h3>
-                                        <p className="text-gray-600 dark:text-gray-400">+243 991 900 624</p>
-                                        <p className="text-sm text-gray-500 mt-1">Lundi - Vendredi, 8h - 17h</p>
-                                    </div>
-                                </div>
-
-                                <div className="flex items-start space-x-6">
-                                    <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center text-accent flex-shrink-0">
-                                        <Mail className="w-6 h-6" />
-                                    </div>
-                                    <div>
-                                        <h3 className="text-xl font-bold text-primary dark:text-white mb-1">Email</h3>
-                                        <a href="mailto:contact@wim-drc.com" className="text-gray-600 dark:text-gray-400 hover:text-accent transition-colors">
-                                            contact@wim-drc.com
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Map Component */}
-                            <div className="h-80 bg-gray-100 dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-soft">
-                                <MapEmbed />
-                            </div>
-                        </motion.div>
-
-                        {/* Contact Form */}
-                        <motion.div
-                            initial={{ opacity: 0, x: 30 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            className="bg-background-light dark:bg-gray-800 p-8 md:p-12 rounded-3xl shadow-soft border border-gray-100 dark:border-gray-700"
-                        >
-                            <h3 className="text-2xl font-bold text-primary dark:text-white mb-8">Envoyez un message</h3>
-
-                            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <div>
-                                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Nom complet</label>
-                                        <input {...register('name')} type="text" className="w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-gray-600 dark:bg-gray-700 focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-all" placeholder="Votre nom" />
-                                    </div>
-                                    <div>
-                                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email</label>
-                                        <input {...register('email')} type="email" className="w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-gray-600 dark:bg-gray-700 focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-all" placeholder="votre@email.com" />
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Sujet</label>
-                                    <select {...register('subject')} className="w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-gray-600 dark:bg-gray-700 focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-all">
-                                        <option value="info">Demande d'information</option>
-                                        <option value="partnership">Proposition de partenariat</option>
-                                        <option value="press">Presse & Média</option>
-                                        <option value="other">Autre</option>
-                                    </select>
-                                </div>
-
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Message</label>
-                                    <textarea {...register('message')} rows={5} className="w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-gray-600 dark:bg-gray-700 focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-all resize-none" placeholder="Comment pouvons-nous vous aider ?" />
-                                </div>
-
-                                <button
-                                    type="submit"
-                                    disabled={isSubmitting}
-                                    className="w-full py-4 bg-primary text-white font-bold rounded-lg hover:bg-primary-light transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 flex items-center justify-center space-x-2 disabled:opacity-70 disabled:cursor-not-allowed"
-                                >
-                                    {isSubmitting ? (
-                                        <span>Envoi en cours...</span>
-                                    ) : (
-                                        <>
-                                            <span>Envoyer le message</span>
-                                            <Send className="w-5 h-5" />
-                                        </>
-                                    )}
-                                </button>
-
-                                {submitSuccess && (
-                                    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="p-4 bg-green-50 text-green-700 rounded-lg text-center font-medium">
-                                        Merci ! Votre message a bien été envoyé.
-                                    </motion.div>
-                                )}
-                            </form>
-                        </motion.div>
-                    </div>
-                </div>
-            </section>
-        </main>
-    )
+        <div>
+          <h2 className="font-serif text-3xl text-primary font-semibold">Envoyer un message</h2>
+          <p className="mt-2 text-sm text-gray-600">
+            Le bouton ouvre votre application de messagerie avec votre message prêt à envoyer.
+          </p>
+          <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5">
+            <div className="grid sm:grid-cols-2 gap-5">
+              <label className="block text-sm font-medium text-gray-700">
+                Nom complet
+                <input {...register('name', { required: true })} className={`${field} mt-1`} />
+              </label>
+              <label className="block text-sm font-medium text-gray-700">
+                Courriel
+                <input
+                  {...register('email', { required: true })}
+                  type="email"
+                  className={`${field} mt-1`}
+                />
+              </label>
+            </div>
+            <label className="block text-sm font-medium text-gray-700">
+              Sujet
+              <select {...register('subject')} className={`${field} mt-1`}>
+                {Object.entries(subjects).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="block text-sm font-medium text-gray-700">
+              Message
+              <textarea
+                {...register('message', { required: true })}
+                rows={6}
+                className={`${field} mt-1 resize-y`}
+              />
+            </label>
+            <button
+              type="submit"
+              className="bg-primary text-white font-semibold px-8 py-3.5 hover:bg-primary-800 transition-colors"
+            >
+              Écrire par courriel
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  )
 }

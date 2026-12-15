@@ -122,31 +122,16 @@ export function Footer() {
 
           {/* Newsletter */}
           <div>
-            <h4 className="text-lg font-semibold mb-4">Newsletter</h4>
+            <h4 className="text-lg font-semibold mb-4">Actualités par courriel</h4>
             <p className="text-gray-400 text-sm mb-4">
               Restez informé de nos dernières actualités et événements.
             </p>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault()
-                console.log('Newsletter subscription')
-              }}
-              className="space-y-3"
+            <a
+              href="mailto:contact@wim-drc.com?subject=Recevoir%20les%20actualit%C3%A9s%20de%20WIM%20DRC"
+              className="inline-block bg-accent text-primary px-4 py-2 font-semibold hover:bg-accent/90 transition-colors"
             >
-              <input
-                type="email"
-                placeholder="Votre email"
-                className="w-full px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-accent"
-                required
-                aria-label="Email pour la newsletter"
-              />
-              <button
-                type="submit"
-                className="w-full bg-accent text-primary px-4 py-2 rounded-lg font-semibold hover:bg-accent/90 transition-colors focus:outline-none focus:ring-4 focus:ring-accent/50"
-              >
-                S'abonner
-              </button>
-            </form>
+              Écrivez-nous pour vous abonner
+            </a>
           </div>
         </div>
 

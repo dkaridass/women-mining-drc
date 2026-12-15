@@ -87,46 +87,32 @@ export default async function NewsArticlePage({ params }: { params: Promise<{ sl
   return (
     <div className="min-h-screen bg-white">
 
-      {/* ── BREADCRUMB ── */}
-      <div className="bg-[#002B49] text-white/70 text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2">
-          <Link href="/" className="hover:text-[#DAA520] transition-colors">Accueil</Link>
-          <ChevronRight className="w-3 h-3" />
-          <Link href="/#actualites" className="hover:text-[#DAA520] transition-colors">Actualités</Link>
-          <ChevronRight className="w-3 h-3" />
-          <span className="text-white/50 line-clamp-1">{article.title}</span>
+      {/* ── HEADER ── */}
+      <header className="bg-gray-50 border-b border-gray-200 pt-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
+          <nav aria-label="Fil d'Ariane" className="text-sm text-gray-500 mb-5">
+            <Link href="/" className="hover:text-primary hover:underline">Accueil</Link>
+            <span className="mx-2">/</span>
+            <Link href="/#actualites" className="hover:text-primary hover:underline">Actualités</Link>
+          </nav>
+          <p className="text-sm text-gray-500">{article.date}</p>
+          <h1 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl text-primary font-semibold leading-tight">
+            {article.title}
+          </h1>
+          <p className="mt-4 text-lg text-gray-700 leading-relaxed">{article.excerpt}</p>
         </div>
-      </div>
+      </header>
 
-      {/* ── CINEMATIC HERO ── */}
-      <div className="relative w-full h-[70vh] min-h-[500px] overflow-hidden">
-        <Image
-          src={isIndaba ? '/images/gallery/IMG_0852.jpg' : article.image}
-          alt={article.title}
-          fill
-          className="object-cover object-center"
-          priority
-          sizes="100vw"
-        />
-        {/* Layered overlays for depth */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#002B49]/90 via-[#002B49]/50 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#002B49] via-transparent to-transparent opacity-80" />
-
-        {/* Hero content */}
-        <div className="absolute inset-0 flex items-end">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 bg-[#DAA520] text-[#002B49] text-xs font-black uppercase tracking-[0.15em] px-4 py-1.5 rounded-full mb-5">
-                Actualités · {article.date}
-              </div>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-5 [text-shadow:_0_2px_20px_rgb(0_0_0_/_40%)]">
-                {article.title}
-              </h1>
-              <p className="text-white/80 text-lg md:text-xl font-light leading-relaxed max-w-2xl">
-                {article.excerpt}
-              </p>
-            </div>
-          </div>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <div className="relative aspect-[16/9] bg-gray-100">
+          <Image
+            src={isIndaba ? '/images/gallery/IMG_0852.jpg' : article.image}
+            alt={article.title}
+            fill
+            className="object-cover object-center"
+            priority
+            sizes="(min-width: 896px) 896px, 100vw"
+          />
         </div>
       </div>
 
