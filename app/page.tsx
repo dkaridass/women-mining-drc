@@ -72,10 +72,10 @@ export default function HomePage() {
             </div>
           </div>
           <figure className="lg:col-span-6">
-            <div className="relative aspect-[4/3] bg-gray-100">
+            <div className="relative aspect-[3/2] bg-gray-100">
               <Image
-                src="/images/indaba/IMG_1013.jpg"
-                alt="Des membres de WIM DRC lors du Mining Indaba 2026 à Cape Town"
+                src="/images/home/conference-nationale.jpg"
+                alt="Des participantes à la Conférence nationale WIM DRC"
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
@@ -83,7 +83,7 @@ export default function HomePage() {
               />
             </div>
             <figcaption className="mt-2 text-sm text-gray-500">
-              Mining Indaba 2026, Cape Town. Photo : WIM DRC.
+              Conférence nationale WIM DRC. Photo : WIM DRC.
             </figcaption>
           </figure>
         </div>
