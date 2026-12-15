@@ -98,10 +98,37 @@ export default function AboutContent() {
                 </div>
                 <h3 className="mt-4 font-serif text-xl text-primary font-semibold">{member.name}</h3>
                 <p className="mt-1 text-sm font-medium text-accent-700">{member.role}</p>
-                <p className="mt-2 text-sm text-gray-700 leading-relaxed">{member.description}</p>
+                {member.description && (
+                  <p className="mt-2 text-sm text-gray-700 leading-relaxed">{member.description}</p>
+                )}
               </div>
             )
           })}
+        </div>
+      </section>
+
+      <section className="bg-gray-50 border-t border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <h2 className="font-serif text-3xl sm:text-4xl text-primary font-semibold">Documents</h2>
+          <ul className="mt-8 divide-y divide-gray-200 border-y border-gray-200">
+            <li>
+              <a
+                href="/documents/assemblee-generale-constitutive-wim-ac-2025.pdf"
+                className="group flex flex-wrap items-baseline justify-between gap-2 py-5"
+              >
+                <span>
+                  <span className="block font-serif text-xl text-primary font-semibold group-hover:underline underline-offset-4">
+                    Assemblée générale constitutive de WIM-AC
+                  </span>
+                  <span className="block mt-1 text-sm text-gray-600">
+                    Compte rendu de l&apos;assemblée du 30 juillet 2025 à Yaoundé (Cameroun), organisée
+                    par l&apos;AFEMIC.
+                  </span>
+                </span>
+                <span className="text-sm text-gray-500">PDF · 2,5 Mo</span>
+              </a>
+            </li>
+          </ul>
         </div>
       </section>
     </div>

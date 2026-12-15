@@ -31,4 +31,20 @@ export const news = [
         image: '/images/gallery/march8-2.jpeg',
         slug: '8-mars-2024-manifestation-paix-violences-femmes-rdc',
     },
+    {
+        id: 5,
+        title: 'Festival Thamani, Femme de valeur : Une célébration exceptionnelle des femmes au Kalubwe Lodge',
+        excerpt: 'Un festival célébrant des femmes exceptionnelles à travers des défilés de mode, des danses traditionnelles et une cérémonie de remise de prix.',
+        date: '15 Sept 2024',
+        image: '/images/gallery/festival5.jpeg',
+        slug: 'festival-thamani-femme-de-valeur-kalubwe-lodge-2024',
+    },
+    {
+        id: 6,
+        title: 'Atelier des femmes dans les mines : Évaluation 2021 et planification 2022',
+        excerpt: "WIM DRC a organisé un atelier stratégique d'évaluation des activités 2021 et de planification pour 2022, réunissant des femmes leaders du secteur minier.",
+        date: '18-19 Fév 2022',
+        image: '/attached_assets/atelier4.jpeg',
+        slug: 'atelier-femmes-mines-evaluation-2021-planification-2022',
+    },
 ]

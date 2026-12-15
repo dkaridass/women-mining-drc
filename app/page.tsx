@@ -33,7 +33,10 @@ function initials(name: string) {
 }
 
 export default function HomePage() {
-  const latestNews = news.slice(0, 3)
+  const featured = [9, 5, 6]
+  const latestNews = featured
+    .map((id) => news.find((n) => n.id === id))
+    .filter((n): n is (typeof news)[number] => Boolean(n))
   const teamPhotos = new Set(['dorothee', 'florence', 'alphonsine'])
 
   return (
@@ -137,11 +140,12 @@ export default function HomePage() {
       <section className="bg-primary text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
           <h2 className="font-serif text-3xl sm:text-4xl font-semibold">Notre parcours</h2>
-          <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
+          <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
             {history.map((h) => (
               <li key={h.year} className="border-t border-accent pt-4">
                 <p className="font-serif text-3xl text-accent">{h.year}</p>
                 <p className="mt-2 font-medium leading-snug">{h.title}</p>
+                <p className="mt-2 text-sm text-primary-100 leading-relaxed">{h.desc}</p>
               </li>
             ))}
           </ol>
