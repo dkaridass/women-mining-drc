@@ -12,17 +12,16 @@ export function Footer() {
 
   const footerLinks = {
     quick: [
-      { href: '#accueil', label: 'Accueil' },
-      { href: '#a-propos', label: 'À propos' },
-      { href: '#programmes', label: 'Programmes' },
-      { href: '#actualites', label: 'Actualités' },
-      { href: '#contact', label: 'Contact' },
+      { href: '/', label: 'Accueil' },
+      { href: '/a-propos', label: 'À propos' },
+      { href: '/programmes', label: 'Programmes' },
+      { href: '/#actualites', label: 'Actualités' },
+      { href: '/contact', label: 'Contact' },
     ],
     programs: [
-      { href: '#formation-technique', label: 'Formation Technique' },
-      { href: '#leadership', label: 'Leadership' },
-      { href: '#entrepreneuriat', label: 'Entrepreneuriat' },
-      { href: '#plaidoyer', label: 'Plaidoyer' },
+      { href: '/programmes#technique', label: 'Formation Technique' },
+      { href: '/programmes#leadership', label: 'Leadership' },
+      { href: '/programmes#entrepreneuriat', label: 'Entrepreneuriat' },
     ],
     resources: [
       { href: '#guides', label: 'Guides Techniques' },
@@ -38,11 +37,7 @@ export function Footer() {
           {/* Logo and Description - Official WIM DRC Branding */}
           <div className="space-y-4">
             <Link
-              href="#accueil"
-              onClick={(e) => {
-                e.preventDefault()
-                document.getElementById('accueil')?.scrollIntoView({ behavior: 'smooth' })
-              }}
+              href="/"
               className="flex flex-col items-center md:items-start focus:outline-none focus:ring-2 focus:ring-accent rounded-lg p-2 group"
               aria-label="Retour à l'accueil - Women in Mining DRC"
             >
@@ -51,7 +46,7 @@ export function Footer() {
                 alt="Women in Mining DRC Logo"
                 width={200}
                 height={62}
-                className="h-12 md:h-16 w-auto object-contain mb-3 group-hover:opacity-90 transition-opacity duration-300"
+                className="h-12 md:h-14 w-auto object-contain bg-white p-2 mb-3 group-hover:opacity-90 transition-opacity duration-300"
                 unoptimized
               />
               <p className="text-sm text-gray-400 text-center md:text-left font-medium">

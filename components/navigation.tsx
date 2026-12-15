@@ -24,11 +24,11 @@ export function Navigation() {
       >
         <Link href="/" className="flex items-center" aria-label="Women in Mining DRC, accueil">
           <Image
-            src="/images/logo/wimdrc-logo-transparent.png"
+            src="/images/logo/wimdrc-logo.png"
             alt="Women in Mining DRC"
             width={240}
             height={75}
-            className="h-12 w-auto object-contain"
+            className="h-14 w-auto object-contain"
             priority
             unoptimized
           />
